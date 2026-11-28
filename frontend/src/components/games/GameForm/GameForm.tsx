@@ -177,9 +177,9 @@ export default function GameForm({ initialGame, onSave }: GameFormProps) {
                         <label>Rating</label>
                         <input 
                            type="number"
-                           min="0"
+                           min="1"
                            max="5"
-                           step="0.5"
+                           step="1"
                            value={rating ?? ''}
                            onChange={(event) => {
                               const value = event.target.value;
