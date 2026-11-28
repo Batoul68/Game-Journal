@@ -1,0 +1,68 @@
+.card {
+   box-sizing: border-box;
+   width: 100%;
+   max-width: 340px;
+   padding: 18px;
+   border: 1px solid #343b46;
+   border-radius: 12px;
+   background: #1418218f;
+   color: #f5f3fa;
+}
+
+.title {
+   margin: 0 0 12px;
+   font-size: 1rem;
+   font-family: "LT Superior SemiBold";
+   text-align: center;
+}
+
+.chart {
+   display: grid;
+   grid-template-columns: repeat(5, 1fr);
+   gap: 6px;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+   font-family: "Matcha Style";
+}
+
+.column {
+   display: grid;
+   justify-items: center;
+   gap: 6px;
+   font-weight: 700;
+}
+
+.track {
+   display: flex;
+   align-items: flex-end;
+   width: 28px;
+   height: 104px;
+   overflow: hidden;
+   border-radius: 999px;
+   background: #464c53;
+}
+
+.fill {
+   width: 100%;
+   border-radius: inherit;
+   background: rgb(189, 207, 255);
+   transform-origin: bottom;
+   animation: grow-fill 700ms ease-out;
+}
+
+@keyframes grow-fill {
+   from {
+      transform: scaleY(0);
+   }
+
+   to {
+      transform: scaleY(1);
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .fill {
+      animation: none;
+   }
+}
