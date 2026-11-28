@@ -20,12 +20,8 @@ export default function RatingChart({ games }: { games: Game[] }) {
       }));
    }
 
-   const trackTotal = Math.max(1, games.length);
-
-   const data = getRatingData(games).map((row) => ({
-      ...row,
-      remaining: trackTotal - row.count
-   }));
+   const data = getRatingData(games).reverse();
+   const scale = Math.max(1, ...data.map(({ count }) => count));
 
    return (
       <section className={styles.card}>
@@ -38,10 +34,10 @@ export default function RatingChart({ games }: { games: Game[] }) {
                   <div className={styles.track} aria-hidden="true">
                      <div 
                         className={styles.fill}
-                        style={{ height: `${(count /  trackTotal) * 100}%`}}
+                        style={{ height: `${(count /  scale) * 100}%`}}
                      />
                   </div>
-                  <span>{rating}</span>
+                  <span>{`${rating}★`}</span>
                </li>
             ))}
          </ul>
