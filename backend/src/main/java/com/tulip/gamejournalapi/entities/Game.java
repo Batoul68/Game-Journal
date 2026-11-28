@@ -3,7 +3,6 @@ package com.tulip.gamejournalapi.entities;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
-import java.math.BigDecimal;
 import java.util.Set;
 import java.util.HashSet;
 
@@ -23,11 +22,9 @@ public class Game {
     @Column(name = "cover_image_url", length = 550)
     private String coverImageUrl;
 
-    @DecimalMin("0.0")
-    @DecimalMax("5.0")
-    @Digits(integer = 1, fraction = 1)
-    @Column(precision = 3, scale = 1)
-    private BigDecimal rating;
+    @Min(0)
+    @Max(5)
+    private Integer rating;
 
     @ManyToMany
     @JoinTable(
@@ -104,11 +101,11 @@ public class Game {
         this.coverImageUrl = coverImageUrl;
     }
 
-    public BigDecimal getRating() {
+    public Integer getRating() {
         return rating;
     }
 
-    public void setRating(BigDecimal rating) {
+    public void setRating(Integer rating) {
         this.rating = rating;
     }
 

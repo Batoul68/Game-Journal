@@ -11,7 +11,7 @@ public record GameResponse(
         Long id,
         String name,
         String coverImageUrl,
-        BigDecimal rating,
+        Integer rating,
         List<String> genres,
         String review,
         Integer releaseYear,
