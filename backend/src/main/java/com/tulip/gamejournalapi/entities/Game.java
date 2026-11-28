@@ -22,7 +22,7 @@ public class Game {
     @Column(name = "cover_image_url", length = 550)
     private String coverImageUrl;
 
-    @Min(0)
+    @Min(1)
     @Max(5)
     private Integer rating;
 
