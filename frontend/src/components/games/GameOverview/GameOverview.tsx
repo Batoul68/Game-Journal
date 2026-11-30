@@ -39,7 +39,17 @@ export default function GameOverview({ game }: { game: Game }) {
 
             <section className={styles['review-section']}>
                <h3 id={styles['review-title']}>My Review:</h3>
-               <p id={styles.rating}>{game?.rating || "Not yet rated"} stars</p>
+               {game.rating !== null 
+               ? (
+                  <span
+                  className={styles.stars}
+                  role="img"
+                  aria-label={`${game.rating} out of 5 stars`}
+                  >   
+                     {'★'.repeat(game.rating) + '☆'.repeat(5 - game.rating) + ` (${game.rating}/5)`}
+                  </span>    
+               ) 
+               : (<span></span>)}
                <p id={styles.review}>{game?.review || "No review written"}</p>
             </section> 
          </div>
