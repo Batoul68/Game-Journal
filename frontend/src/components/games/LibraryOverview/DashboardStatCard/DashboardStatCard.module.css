@@ -1,0 +1,25 @@
+.card {
+   box-sizing: border-box;
+   width: 100%;
+   max-width: 340px;
+   padding: 18px;
+   border: 1px solid #343b46;
+   border-radius: 12px;
+   background: #1418218f;
+   color: #f5f3fa;
+}
+
+.title {
+   font-family: "LT Superior Semibold", sans-serif;
+   font-size: 1rem;
+   margin-top: 0;
+   line-height: 1.2;
+   text-transform: uppercase;
+}
+
+.value {
+   font-family: "Matcha Style", sans-serif;
+   font-size: 1.9rem;
+   font-weight: 700;
+   line-height: 1;
+}

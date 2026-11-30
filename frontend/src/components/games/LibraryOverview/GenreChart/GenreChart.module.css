@@ -51,4 +51,22 @@
    height: 100%;
    border-radius: inherit;
    background: #efa7bb;
+   transform-origin: left center;
+   animation: grow-genre-fill 700ms ease-out;
+}
+
+@keyframes grow-genre-fill {
+   from {
+      transform: scaleX(0);
+   }
+
+   to {
+      transform: scaleX(1);
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .genre-fill {
+      animation: none;
+   }
 }

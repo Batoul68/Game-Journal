@@ -1,31 +1,38 @@
-.card {
-   min-width: 0;
-   padding: 18px;
-   border: 1px solid #cbd7eb;
-   border-radius: 12px;
-   background: white;
-   color: #292d35;
-   box-shadow: 3px 3px 0 #dce5f5;
-}
+.overview {
+box-sizing: border-box;
+   width: calc(100% - 2rem);
+   max-width: 1300px;
+   margin-inline: auto;
+   padding: clamp(0px, 2vw, 30px);
 
-.card h2 {
-   margin: 0 0 14px;
-   color: #38539d;
-   font-size: 18px;
-}
-
-.status-layout {
-   display: flex;
-   flex-wrap: wrap;
-   align-items: center;
-   justify-content: center;
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
    gap: 16px;
+   column-gap: 50px;
+   align-items: start;
 }
 
-.pie-plot {
-   width: 160px;
-   max-width: 100%;
-   min-width: 0;
+.stats {
+   display: grid;
+   gap: 12px;
+}
+
+.overview > section,
+.stats > section {
+   box-sizing: border-box;
+   width: 100%;
+   max-width: none;
+   margin-inline: 0;
+}
+
+.overview > section {
+   align-self: stretch;
+}
+
+@media (max-width: 800px) {
+   .overview {
+      grid-template-columns: minmax(0, 1fr);
+   }
 }
 
 
