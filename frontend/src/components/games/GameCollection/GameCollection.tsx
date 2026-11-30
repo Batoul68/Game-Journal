@@ -5,7 +5,7 @@ import styles from './GameCollection.module.css';
 import DeleteGame from '../DeleteGame.tsx';
 import AddGame from '../AddGame.tsx';
 import GameSearch from '../GameSearch/GameSearch.tsx';
-import GameSort from '../GameSort.tsx';
+import GameSort from '../GameSort/GameSort.tsx';
 
 type GameCollectionProps = {
    games: Game[];
