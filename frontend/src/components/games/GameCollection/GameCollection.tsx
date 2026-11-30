@@ -4,7 +4,7 @@ import GameCard from '../GameCard/GameCard.tsx';
 import styles from './GameCollection.module.css';
 import DeleteGame from '../DeleteGame.tsx';
 import AddGame from '../AddGame.tsx';
-import GameSearch from '../GameSearch.tsx';
+import GameSearch from '../GameSearch/GameSearch.tsx';
 import GameSort from '../GameSort.tsx';
 
 type GameCollectionProps = {
