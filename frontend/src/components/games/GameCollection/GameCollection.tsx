@@ -101,7 +101,6 @@ export default function GameCollection({ games, onGamesChanged, parentGameId, on
          <div className={styles.toolbar}>
             <GameSearch value={search} onSearchChange={setSearch} />
             
-
             <div className={styles['action-buttons']}>
                <GameSort value={sortBy} onSortChange={setSortBy} />
                <AddGame parentGameId={parentGameId} onGameAdded={onGamesChanged}/>
@@ -119,9 +118,9 @@ export default function GameCollection({ games, onGamesChanged, parentGameId, on
          
          <div className={styles['list-container']}>
             {games.length === 0 ? (
-               <p>No games added yet</p>
+               <p className="empty-message">No games added yet</p>
             ) : visibleGames.length === 0 ? (
-               <p>No games match your search</p>
+               <p className="empty-message">No games match your filters</p>
             ) : (
                <ul className={styles['game-list']}>
                {visibleGames.map((game) => (
