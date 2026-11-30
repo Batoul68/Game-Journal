@@ -21,8 +21,8 @@ export default function GameSort({ value, onSortChange }: GameSortProps) {
             <option value="oldest added">Oldest</option> 
             <option value="title a-z">Title A-Z</option>
             <option value="title z-a">Title Z-A</option>
-            <option value="highest rating">Highest rated</option>
-            <option value="lowest rating">Lowest rated</option>
+            <option value="highest rating">Rating ↓</option>
+            <option value="lowest rating">Rating ↑</option>
          </select>
 
          <span className={styles.chevron} aria-hidden="true" />

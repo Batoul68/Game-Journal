@@ -100,10 +100,10 @@ export default function GameCollection({ games, onGamesChanged, parentGameId, on
 
          <div className={styles.toolbar}>
             <GameSearch value={search} onSearchChange={setSearch} />
-            <GameSort value={sortBy} onSortChange={setSortBy} />
+            
 
             <div className={styles['action-buttons']}>
-
+               <GameSort value={sortBy} onSortChange={setSortBy} />
                <AddGame parentGameId={parentGameId} onGameAdded={onGamesChanged}/>
 
                <button

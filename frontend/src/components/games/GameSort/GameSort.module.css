@@ -3,7 +3,8 @@
    display: inline-grid;
    color: #f5f3fa;
    font-size: 0.9rem;
-   width: 156px;
+   width: 140px;
+   font-family: "LT Superior Semibold";
 }
 
 .select {
@@ -12,7 +13,7 @@
    width: 100%;
    height: 36px;
    padding: 0 30px 0 38px;
-   border: 1px solid #aebbd0;
+   border: 2px solid white;
    border-radius: 12px;
    background: #141821;
    color: inherit;
@@ -21,7 +22,7 @@
 }
 
 .select:focus-visible {
-   outline: 2px solid #bdcfff;
+   outline: 2px solid white;
    outline-offset: 3px;
 }
 
@@ -39,7 +40,7 @@
    display: grid;
    place-items: center;
    width: 25px;
-   border-inline-start: 1px solid #aebbd0;
+   border-inline-start: 2px solid white;
    pointer-events: none;
 }
 
