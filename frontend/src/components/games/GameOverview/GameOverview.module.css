@@ -16,7 +16,8 @@
 
 #review-title {
    font-family: "LT Superior Light Italic";
-   margin-bottom: 0;
+   margin-bottom: 8px;
+   font-size: 1rem;
 }
 
 #rating {
@@ -81,4 +82,5 @@
 
 .stars {
    font-family: "Matcha Style";
+   font-size: 1.2rem;
 }

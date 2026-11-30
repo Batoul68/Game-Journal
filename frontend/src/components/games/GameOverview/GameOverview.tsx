@@ -39,8 +39,8 @@ export default function GameOverview({ game }: { game: Game }) {
 
             <section className={styles['review-section']}>
                <h3 id={styles['review-title']}>My Review:</h3>
-               {game.rating !== null 
-               ? (
+
+               {game.rating !== null ? (
                   <span
                   className={styles.stars}
                   role="img"
@@ -48,8 +48,10 @@ export default function GameOverview({ game }: { game: Game }) {
                   >   
                      {'★'.repeat(game.rating) + '☆'.repeat(5 - game.rating) + ` (${game.rating}/5)`}
                   </span>    
-               ) 
-               : (<span></span>)}
+               ) : (
+                  <span className={styles['no-rating']}>Not yet rated</span>
+               )}
+
                <p id={styles.review}>{game?.review || "No review written"}</p>
             </section> 
          </div>
