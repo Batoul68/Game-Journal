@@ -1,7 +1,6 @@
 .list-container {
    box-sizing: border-box;
    width: 100%;
-   border: 1px solid white;
    margin-inline: auto;
    padding: clamp(10px, 1.5vw, 20px);
 }
@@ -43,4 +42,38 @@
 #game-item {
    display: flex;
    align-items: start;
+}
+
+.filters {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 8px;
+   margin: 0 0 8px;
+}
+
+.filter {
+   padding: 5px 12px;
+   border: 1.5px solid white;
+   border-radius: 20px;
+   background: transparent;
+   color: white;
+   font-family: "LT Superior Light";
+   font-size: 1rem;
+   text-transform: uppercase;
+   cursor: pointer;
+
+   text-decoration: none;
+}
+
+.filter[aria-pressed="true"] {
+   border-color: rgb(189, 207, 255);
+   background: rgb(189, 207, 255);
+   color: black;
+}
+
+.filter:hover {
+   background-color:rgb(189, 207, 255);
+   color: black;
+   cursor: pointer;
 }

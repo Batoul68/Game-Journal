@@ -24,6 +24,15 @@ const filterGamesByTitle = (games: Game[], search: string): Game[] => {
    );
 }
 
+const statusFilters = [
+   { value: 'ALL', label: 'All'},
+   { value: 'CURRENTLY_PLAYING', label: 'Playing'},
+   { value: 'FINISHED', label: 'Finished'},
+   { value: 'ON_HOLD', label: 'On Hold'},
+] as const;
+
+type StatusFilter = (typeof statusFilters)[number]['value'];
+
 // Handles changes the game collection (adding game, deleting) and sort + search
 export default function GameCollection({ games, onGamesChanged, parentGameId, onGameSelect }: GameCollectionProps) {
 
@@ -31,8 +40,12 @@ export default function GameCollection({ games, onGamesChanged, parentGameId, on
    const [search, setSearch] = useState('');
    const [sortBy, setSortBy] = useState<SortBy>('recently added');
 
-   // For GameSearch
-   const visibleGames = filterGamesByTitle(games, search);
+   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
+
+   // Changed by sorting and filtering
+   const visibleGames = filterGamesByTitle(games, search).filter(
+      (game) => statusFilter === 'ALL' || game.playStatus === statusFilter
+   );
 
    // For GameSort
    switch (sortBy) {
@@ -64,6 +77,26 @@ export default function GameCollection({ games, onGamesChanged, parentGameId, on
 
    return (
       <section className={styles.collection}>
+
+         <div className={styles.filters} role="group" aria-label="Filter by play status">
+            {statusFilters.map(({ value, label }) => {
+               const count = value === 'ALL'
+                  ? games.length
+                  : games.filter((game) => game.playStatus === value).length;
+
+               return (
+                  <button
+                     key={value}
+                     type="button"
+                     className={styles.filter}
+                     aria-pressed={statusFilter === value}
+                     onClick={() => setStatusFilter(value)}
+                  >
+                     {label} ({count})
+                  </button>
+               );
+            })}
+         </div>
 
          <div className={styles.toolbar}>
             <GameSearch value={search} onSearchChange={setSearch} />
