@@ -1,7 +1,6 @@
 import type { Game } from '../../../types/index.ts';
 import { Link } from 'react-router';
 import styles from './GameCard.module.css';
-import defaultGameImg from '../../../assets/defaultGameImg.jpg';
 import { useRef, useState } from 'react';
 import GameHoverCard from '../GameHoverCard/GameHoverCard.tsx';
 
@@ -18,7 +17,9 @@ type PreviewPosition = {
 
 export default function GameCard({ game, isDeleteMode, onGameSelect }: GameCardProps) {
 
-   //Position the hover card
+   const coverUrl = game.coverImageUrl?.trim();
+
+   // Position the hover card
    const previewRef = useRef<HTMLDivElement>(null);
    const [previewPosition, setPreviewPosition] = useState<PreviewPosition>({
       side: 'right',
@@ -56,11 +57,16 @@ export default function GameCard({ game, isDeleteMode, onGameSelect }: GameCardP
 
    const cardContent = (
       <>
-         <img 
-            id={styles['game-card-img']}
-            alt={`${game.name} cover`}
-            src={game.coverImageUrl || defaultGameImg}
-         />
+         {coverUrl ? (
+            <img 
+               className={styles.cover}
+               alt={`${game.name} cover`}
+               src={coverUrl}
+            />
+         ) : (
+            <span className={`${styles.cover} ${styles['cover-placeholder']}`} aria-hidden="true"/>
+         )}
+         
          <span id={styles['game-card-title']}>{game.name}</span>
       </>
    );

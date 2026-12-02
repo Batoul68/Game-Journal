@@ -60,7 +60,7 @@ export default function GameAutofill({ title, onMatchSelected }: GameAutofillPro
    }
 
    return(
-      <div ref={autofillRef}>
+      <div ref={autofillRef} className={styles.autofill}>
          <button 
             type="button"
             onClick={handleSearch}

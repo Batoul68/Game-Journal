@@ -154,7 +154,7 @@ export default function GameForm({ initialGame, onSave }: GameFormProps) {
                      <GameAutofill title={name} onMatchSelected={handleMatchSelected}/>
 
                      <p className={styles['autofill-help']}>
-                        Search by game title, then pick a match to fill in the title, cover, release year, 
+                        Search by game title, click on 'Autofill', then pick a match to fill in the title, cover, release year, 
                         genres, and description when available
                      </p>
                   </div>
@@ -171,7 +171,7 @@ export default function GameForm({ initialGame, onSave }: GameFormProps) {
                         <p>
                            {coverPreviewFailed
                               ? "Couldn't load the cover image"
-                              : 'Cover preview will appear here'}
+                              : 'Cover preview will appear here.'}
                         </p>
                      )} 
                   </div>
