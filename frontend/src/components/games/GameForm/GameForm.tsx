@@ -10,8 +10,6 @@ type GameFormProps = {
    onSave: (values: GameFormValues) => Promise<void>;
 }
 
-
-
 const modeLabels: Record<PlayMode, string> = {
    SINGLE_PLAYER: 'Single-player',
    CO_OP: 'Co-op',
@@ -46,6 +44,15 @@ export default function GameForm({ initialGame, onSave }: GameFormProps) {
 
    const [isSaving, setIsSaving] = useState(false);
    const [message, setMessage] = useState('');
+
+   // Cover image preview
+   const [coverPreviewFailed, setCoverPreviewFailed] = useState(false);
+   const coverPreviewUrl = coverImageUrl.trim();
+
+   const updateCoverImageUrl = (url: string) => {
+      setCoverImageUrl(url);
+      setCoverPreviewFailed(false);
+   }
 
 
    // Handle saving game, parent component will either PUT or POST
@@ -104,7 +111,7 @@ export default function GameForm({ initialGame, onSave }: GameFormProps) {
    const handleMatchSelected = (match: GameMetadataResponse) => {
       setName(match.name);
       
-      if (match.coverImageUrl) setCoverImageUrl(match.coverImageUrl);
+      if (match.coverImageUrl) updateCoverImageUrl(match.coverImageUrl);
       if (match.releaseYear != null) setReleaseYear(match.releaseYear);
       
       // Combine summary and storyline for description
@@ -142,7 +149,33 @@ export default function GameForm({ initialGame, onSave }: GameFormProps) {
                         placeholder='Enter game title'
                      /> 
                   </div>
-                  <GameAutofill title={name} onMatchSelected={handleMatchSelected}/>
+
+                  <div className={styles['autofill-section']}>
+                     <GameAutofill title={name} onMatchSelected={handleMatchSelected}/>
+
+                     <p className={styles['autofill-help']}>
+                        Search by game title, then pick a match to fill in the title, cover, release year, 
+                        genres, and description when available
+                     </p>
+                  </div>
+
+                  <div className={styles['cover-preview']}>
+                     {coverPreviewUrl && !coverPreviewFailed ? (
+                        <img 
+                           key={coverPreviewUrl}
+                           src={coverImageUrl}
+                           alt={name.trim() ? `Cover for ${name.trim()}` : 'Game cover preview'}
+                           onError={() => setCoverPreviewFailed(true)}
+                        />
+                     ) : (
+                        <p>
+                           {coverPreviewFailed
+                              ? "Couldn't load the cover image"
+                              : 'Cover preview will appear here'}
+                        </p>
+                     )} 
+                  </div>
+
                </div>
 
                <div className={styles['details-panel']}>
@@ -150,7 +183,7 @@ export default function GameForm({ initialGame, onSave }: GameFormProps) {
                         <label>Cover Image</label>
                         <input 
                            value={coverImageUrl}
-                           onChange={(event) => setCoverImageUrl(event.target.value)}  
+                           onChange={(event) => updateCoverImageUrl(event.target.value)}  
                            placeholder='Enter image url'
                         />
                      </div>
