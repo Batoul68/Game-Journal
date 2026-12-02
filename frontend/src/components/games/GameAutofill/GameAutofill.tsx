@@ -65,6 +65,7 @@ export default function GameAutofill({ title, onMatchSelected }: GameAutofillPro
             type="button"
             onClick={handleSearch}
             disabled={isSearching}
+            className="form-button"
          >
             Autofill
          </button>

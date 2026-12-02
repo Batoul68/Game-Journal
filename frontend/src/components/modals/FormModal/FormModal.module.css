@@ -15,8 +15,9 @@
    font-family: "LT Superior Regular", sans-serif;
 }
 
-.compact {
-   width: min(28rem, calc(100% - 2rem));
+.body {
+   border: 10px double #243d78;
+   box-shadow: 0 0 20px 5px rgb(205, 205, 205);
 }
 
 .container::backdrop {

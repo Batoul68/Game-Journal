@@ -98,3 +98,18 @@ body {
    text-align: center;
    font-family: "LT Superior Italic";
 }
+
+.form-button {
+   background-color: #243d78;
+   color: white;
+   padding: 6px 11px;
+   border-radius: 20px;
+   box-shadow: 1px 1px 0 0 grey;
+   font-family: monospace;
+   font-size: 1rem;
+}
+
+.form-button:hover {
+   background-color: #4570d4cd;;
+   cursor: pointer;
+}

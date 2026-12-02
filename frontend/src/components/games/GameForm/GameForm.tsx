@@ -323,7 +323,10 @@ export default function GameForm({ initialGame, onSave }: GameFormProps) {
                </div>
 
                <div className={styles['action-buttons']}>
-                  <button type="submit">
+                  <button 
+                     type="submit"
+                     className="form-button"
+                  >
                      Save Game
                   </button>
                </div>
