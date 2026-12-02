@@ -60,3 +60,11 @@ export type PlayStatus =
    'FINISHED';
 
 export type PlayMode = 'SINGLE_PLAYER' | 'CO_OP' | 'ONLINE_MULTIPLAYER';
+
+export const statusLabels: Record<PlayStatus, string> = {
+   NOT_SET: 'Not set',
+   NOT_STARTED: 'Not started',
+   CURRENTLY_PLAYING: 'Currently playing',
+   ON_HOLD: 'On hold',
+   FINISHED: 'Finished'
+};

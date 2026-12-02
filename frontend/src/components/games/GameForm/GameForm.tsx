@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { GameFormValues, Game, GameMetadataResponse, PlayStatus, PlayMode } from '../../../types/index.ts';
+import { statusLabels } from '../../../types/index.ts';
 import styles from './GameForm.module.css';
 import { getGenreOptions } from '../../../services/genreService.ts';
 import GameAutofill from '../GameAutofill/GameAutofill.tsx';
@@ -9,13 +10,7 @@ type GameFormProps = {
    onSave: (values: GameFormValues) => Promise<void>;
 }
 
-const statusLabels: Record<PlayStatus, string> = {
-   NOT_SET: 'Not set',
-   NOT_STARTED: 'Not started',
-   CURRENTLY_PLAYING: 'Currently playing',
-   ON_HOLD: 'On hold',
-   FINISHED: 'Finished'
-};
+
 
 const modeLabels: Record<PlayMode, string> = {
    SINGLE_PLAYER: 'Single-player',

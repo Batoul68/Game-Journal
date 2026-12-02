@@ -1,0 +1,64 @@
+.panel {
+   box-sizing: border-box;
+   display: grid;
+   justify-items: start;
+   gap: 0.65rem;
+   padding: 1rem;
+   border: 1px solid rgb(255 255 255 / 14%);
+   border-radius: 0.85rem;
+   background: #171522;
+   color: #f6f1f8;
+   box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+   text-align: left;
+}
+
+.title {
+   margin: 0;
+   font-family: "LT Superior SemiBold", Helvetica, sans-serif;
+   font-size: 1.1rem;
+   line-height: 1.25;
+   overflow-wrap: anywhere;
+}
+
+.status {
+   padding: 0.2rem 0.55rem;
+   border-radius: 999px;
+   background: #383243;
+   color: #ede5f5;
+   font-size: 0.75rem;
+   font-weight: 600;
+}
+
+.status[data-status="FINISHED"] {
+   background: #bceab8;
+   color: #213720;
+}
+
+.status[data-status="CURRENTLY_PLAYING"] {
+   background: #d8c7ff;
+   color: #362552;
+}
+
+.status[data-status="ON_HOLD"] {
+   background: #f4dca6;
+   color: #463211;
+}
+
+.rating {
+   color: #ffd783;
+   font-size: 1.15rem;
+   letter-spacing: 0.08em;
+   line-height: 1;
+}
+
+.review {
+   margin: 0;
+   color: #e0d9e7;
+   font-size: 0.9rem;
+   line-height: 1.45;
+   overflow-wrap: anywhere;
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 3;
+   overflow: hidden;
+}

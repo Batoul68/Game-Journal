@@ -2,6 +2,8 @@ import type { Game } from '../../../types/index.ts';
 import { Link } from 'react-router';
 import styles from './GameCard.module.css';
 import defaultGameImg from '../../../assets/defaultGameImg.jpg';
+import { useRef, useState } from 'react';
+import GameHoverCard from '../GameHoverCard/GameHoverCard.tsx';
 
 type GameCardProps = {
    game: Game;
@@ -9,7 +11,49 @@ type GameCardProps = {
    onGameSelect?: (game: Game) => void;
 }
 
+type PreviewPosition = {
+   side: 'right' | 'left' | 'below';
+   left: number;
+}
+
 export default function GameCard({ game, isDeleteMode, onGameSelect }: GameCardProps) {
+
+   //Position the hover card
+   const previewRef = useRef<HTMLDivElement>(null);
+   const [previewPosition, setPreviewPosition] = useState<PreviewPosition>({
+      side: 'right',
+      left: 192
+   });
+
+   const positionPreview = (card: HTMLDivElement) => {
+      const preview = previewRef.current;
+      if (!preview) return;
+
+      const gap = 12;
+      const edgePadding = 16;
+      const cardRect = card.getBoundingClientRect();
+      const previewWidth = preview.offsetWidth;
+      const viewportWidth = document.documentElement.clientWidth;
+
+      if (cardRect.right + gap + previewWidth <= viewportWidth - edgePadding) {
+         setPreviewPosition({ side: 'right', left: cardRect.width + gap });
+         return;
+      }
+
+      if (cardRect.left - gap - previewWidth >= edgePadding) {
+         setPreviewPosition({ side: 'left', left: -previewWidth - gap });
+         return;
+      }
+
+      const centeredLeft = cardRect.left + (cardRect.width - previewWidth) / 2;
+      const viewportLeft = Math.max(
+         edgePadding,
+         Math.min(centeredLeft, viewportWidth - previewWidth - edgePadding)
+      );
+
+      setPreviewPosition({ side: 'below', left: viewportLeft - cardRect.left });
+   }
+
    const cardContent = (
       <>
          <img 
@@ -22,7 +66,11 @@ export default function GameCard({ game, isDeleteMode, onGameSelect }: GameCardP
    );
 
    return(
-      <div className={styles.card}>
+      <div 
+         className={styles.card}
+         onPointerEnter={(e) => positionPreview(e.currentTarget)}
+         onFocus={(e) => positionPreview(e.currentTarget)}
+      >
          {onGameSelect ? (
             <button
                type="button"
@@ -44,6 +92,17 @@ export default function GameCard({ game, isDeleteMode, onGameSelect }: GameCardP
             >
                {cardContent}
             </Link>
+         )}
+
+         {!isDeleteMode && (
+            <div
+               ref={previewRef}
+               className={styles.preview}
+               data-side={previewPosition.side}
+               style={{ left: previewPosition.left }}
+            >
+               <GameHoverCard game={game} />
+            </div>
          )}
       </div>
 );
