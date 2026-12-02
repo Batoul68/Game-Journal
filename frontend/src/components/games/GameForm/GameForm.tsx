@@ -271,6 +271,7 @@ export default function GameForm({ initialGame, onSave }: GameFormProps) {
                         <select
                            value={playStatus}
                            onChange={(event) => setPlayStatus(event.target.value as PlayStatus)}
+                           className={styles['status-select']}
                         >
                            {Object.entries(statusLabels).map(([value, label]) => (
                               <option key={value} value={value}>{label}</option>
