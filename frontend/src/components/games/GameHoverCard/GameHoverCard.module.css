@@ -4,9 +4,9 @@
    justify-items: start;
    gap: 0.65rem;
    padding: 1rem;
-   border: 1px solid rgb(255 255 255 / 14%);
+   border: 1px solid #343b46;
    border-radius: 0.85rem;
-   background: #171522;
+   background: #141821f9;
    color: #f6f1f8;
    box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
    text-align: left;
