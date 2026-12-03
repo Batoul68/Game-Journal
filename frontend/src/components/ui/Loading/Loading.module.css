@@ -1,0 +1,28 @@
+.loading {
+   margin: 0;
+   color: rgb(189, 207, 255);
+   font-family: "Matcha Style", Helvetica, sans-serif;
+   font-size: 2rem;
+}
+
+.dots {
+   display: inline-block;
+   width: 3ch;
+   font-family: monospace;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+   .dots {
+      animation: loading-dots 1s steps(3, end) infinite alternate;
+   }
+}
+
+@keyframes loading-dots {
+   from {
+      clip-path: inset(0 100% 0 0);
+   }
+
+   to {
+      clip-path: inset(0);
+   }
+}

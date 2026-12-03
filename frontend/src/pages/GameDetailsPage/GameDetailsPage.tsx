@@ -8,6 +8,7 @@ import DlcTab from "../../components/games/DlcTab/DlcTab.tsx";
 import JournalTab from "../../components/journal/JournalTab/JournalTab.tsx";
 import GalleryTab from "../../components/journal/GalleryTab/GalleryTab.tsx";
 import useGameDetails from "../../hooks/useGameDetails.ts";
+import Loading from "../../components/ui/Loading/Loading.tsx";
 
 export default function GameDetailsPage() {
 
@@ -30,7 +31,11 @@ export default function GameDetailsPage() {
    const [activeTab, setActiveTab] = useState<GameTab>('overview');
 
    if (loading) {
-      return <p>Loading game...</p>;
+      return (
+         <main className={styles['loading-page']}>
+            <Loading label="Loading game" />
+         </main>
+      );
    }
 
    if (error) {
