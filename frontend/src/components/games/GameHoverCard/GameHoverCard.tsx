@@ -1,6 +1,7 @@
 import styles from './GameHoverCard.module.css';
 import { statusLabels, type Game } from '../../../types';
 import RatingStars from '../RatingStars/RatingStars';
+import PlayStatusBadge from '../PlayStatusBadge/PlayStatusBadge';
 
 export default function GameHoverCard({ game }: { game: Game }) {
 
@@ -10,9 +11,7 @@ export default function GameHoverCard({ game }: { game: Game }) {
       <div className={styles.panel}>
          <p className={styles.title}>{game.name}</p>
 
-         <span className={styles.status} data-status={game.playStatus}>
-            {statusLabels[game.playStatus ?? 'NOT_SET'] ?? 'No status'}
-         </span>
+         <PlayStatusBadge status={game.playStatus} />
 
          {game.rating != null && game.rating > 0 && (
             <div> 

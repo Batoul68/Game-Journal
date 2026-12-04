@@ -1,0 +1,21 @@
+.status {
+   padding: 0.2rem 0.55rem;
+   border: 1px solid white;
+   border-radius: 999px;
+   background: #383243;
+   color: white;
+   font-size: 0.75rem;
+   font-weight: 600;
+}
+
+.status[data-status="FINISHED"] {
+   background: #417b3d;
+}
+
+.status[data-status="CURRENTLY_PLAYING"] {
+   background: #5b4392;
+}
+
+.status[data-status="ON_HOLD"] {
+   background: #9f7208;
+}

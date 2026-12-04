@@ -68,3 +68,10 @@ export const statusLabels: Record<PlayStatus, string> = {
    ON_HOLD: 'On hold',
    FINISHED: 'Finished'
 };
+
+
+export const modeLabels: Record<PlayMode, string> = {
+   SINGLE_PLAYER: 'Single-player',
+   CO_OP: 'Co-op',
+   ONLINE_MULTIPLAYER: 'Online multiplayer'
+};

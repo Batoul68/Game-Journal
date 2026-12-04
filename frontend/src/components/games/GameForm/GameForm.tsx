@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { GameFormValues, Game, GameMetadataResponse, PlayStatus, PlayMode } from '../../../types/index.ts';
-import { statusLabels } from '../../../types/index.ts';
+import { statusLabels, modeLabels } from '../../../types/index.ts';
 import styles from './GameForm.module.css';
 import { getGenreOptions } from '../../../services/genreService.ts';
 import GameAutofill from '../GameAutofill/GameAutofill.tsx';
@@ -9,12 +9,6 @@ type GameFormProps = {
    initialGame?: Game; // supply when edit, omit when create
    onSave: (values: GameFormValues) => Promise<void>;
 }
-
-const modeLabels: Record<PlayMode, string> = {
-   SINGLE_PLAYER: 'Single-player',
-   CO_OP: 'Co-op',
-   ONLINE_MULTIPLAYER: 'Online multiplayer'
-};
 
 // The input template used for editing and creating games
 export default function GameForm({ initialGame, onSave }: GameFormProps) {

@@ -1,6 +1,7 @@
 import styles from './GameOverview.module.css';
-import type { Game } from '../../../types';
+import { statusLabels, modeLabels, type Game } from '../../../types';
 import RatingStars from '../RatingStars/RatingStars';
+import PlayStatusBadge from '../PlayStatusBadge/PlayStatusBadge';
 
 export default function GameOverview({ game }: { game: Game }) {
 
@@ -13,13 +14,14 @@ export default function GameOverview({ game }: { game: Game }) {
                
                <div className={styles['game-info']}>
                   <h2 id={styles.title}>{game?.name}</h2>
-                  <p className={styles['genre-row']}>
-                     <span id={styles['genre-title']}>Genre:</span> 
+
+                  <p className={styles['info-row']}>
+                     <span className={styles.label}>Genre:</span> 
 
                      {game.genres.length > 0
                         ? game.genres.map((genre) => (
                            <span 
-                              id={styles['genre-badge']}
+                              className={`${styles.badge} ${styles.genre}`}
                               key={genre}
                            >
                               {genre}
@@ -27,12 +29,37 @@ export default function GameOverview({ game }: { game: Game }) {
                         ))
                         : <span>N/A</span>
                      }
-                     
-                  </p>  
-                  <p id={styles.year}>Release year: {game?.releaseYear || 'N/A'}</p>
-                  <p>Hours played: {game?.playTime || 'N/A'}</p>
-                  
+                  </p> 
+
+                  <p className={styles['info-row']}>
+                     <span className={styles.label}>Play modes:</span>
+                     {game.playModes.length > 0
+                     ? game.playModes.map((mode) => (
+                        <span key={mode} className={`${styles.badge} ${styles.mode}`}>
+                           {modeLabels[mode]}
+                        </span>
+                     ))
+                  : <span>N/A</span>
+                  }
+                  </p>
+
+                  <p className={styles['info-row']}>
+                     <span className={styles.label}>Hours played:</span>
+                     <span>{game.playTime ?? 'N/A'}</span>
+                  </p>
+
+                  <p className={styles['info-row']}>
+                     <span className={styles.label}>Play status:</span>
+                     <PlayStatusBadge status={game.playStatus} />
+                  </p>
+
+
+                  <p className={styles['info-row']}>
+                     <span className={styles.label}>Release year:</span>
+                     <span>{game.releaseYear ?? 'N/A'}</span>
+                  </p>
                </div>
+
                <p id={styles.description}>
                   {game?.description || 'No description yet'}
                </p>
