@@ -1,5 +1,5 @@
 import styles from './GameHoverCard.module.css';
-import { statusLabels, type Game } from '../../../types';
+import { type Game } from '../../../types';
 import RatingStars from '../RatingStars/RatingStars';
 import PlayStatusBadge from '../PlayStatusBadge/PlayStatusBadge';
 

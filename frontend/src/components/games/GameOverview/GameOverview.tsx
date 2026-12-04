@@ -1,5 +1,5 @@
 import styles from './GameOverview.module.css';
-import { statusLabels, modeLabels, type Game } from '../../../types';
+import { modeLabels, type Game } from '../../../types';
 import RatingStars from '../RatingStars/RatingStars';
 import PlayStatusBadge from '../PlayStatusBadge/PlayStatusBadge';
 
