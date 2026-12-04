@@ -1,7 +1,7 @@
 .status {
-   padding: 0.2rem 0.55rem;
+   padding: 3px 10px;
    border: 1px solid white;
-   border-radius: 999px;
+   border-radius: 80px;
    background: #383243;
    color: white;
    font-size: 0.75rem;
