@@ -57,7 +57,7 @@ public class Game {
 
     @ElementCollection
     @CollectionTable(name = "game_play_modes", joinColumns = @JoinColumn(name = "game_id"))
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     @Column(name = "play_mode", nullable = false)
     private Set<PlayMode> playModes = new HashSet<>();
 
