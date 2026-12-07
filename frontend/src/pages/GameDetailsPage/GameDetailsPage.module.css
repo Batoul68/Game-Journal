@@ -1,18 +1,45 @@
 .page-container {
+   --tab-panel-background: #252e42;
+   --tab-border: #52617d;
+
+   box-sizing: border-box;
    width: calc(100% - 2rem);
    max-width: 1100px;
    margin-inline: auto;
-   padding: 20px;
+   padding-block: 20px;
    line-height: 1.4;
 }
 
-.action-buttons {
-   display: grid;
-   grid-template-columns: 1fr auto 1fr;
-   align-items: center;
-   gap: 10px;
-   padding-left: 40px;
-   padding-bottom: 18px;
+.page-toolbar {
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-end;
+   gap: 0.75rem;
+}
+
+.page-toolbar > a {
+   align-self: flex-start;
+   margin-bottom: 0.5rem;
+}
+
+.tab-panel {
+   min-width: 0;
+   padding: clamp(0.875rem, 3vw, 1.75rem);
+   border: 1px solid var(--tab-border);
+   border-radius: 0.75rem 0 0.75rem 0.75rem;
+   background: var(--tab-panel-background);
+}
+
+@media (max-width: 36rem) {
+   .page-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+   }
+
+   .tab-panel {
+      border-start-start-radius: 0;
+   }
 }
 
 #back-link {

@@ -1,4 +1,4 @@
-import GameTabs, { type GameTab } from "../../components/games/GameTabs.tsx";
+import GameTabs, { type GameTab } from "../../components/games/GameTabs/GameTabs.tsx";
 import { useParams, Link } from "react-router";
 import { useState } from "react";
 import EditGame from "../../components/games/EditGame";
@@ -48,53 +48,56 @@ export default function GameDetailsPage() {
 
    return (
       <main className={styles['page-container']}>
-         <section className={styles['action-buttons']}>
+         <div className={styles['page-toolbar']}>
             <Link id={styles['back-link']} className='action-button' to="/games">Back to collection</Link>
 
-            <div className={styles.tabs}>
-               <GameTabs activeTab={activeTab} onTabChange={setActiveTab} />
-            </div>
-            
-            <div id={styles['edit-button']}>
-               {activeTab === 'overview' && 
-                  <EditGame
-                     key={game.id}
-                     game={game}
-                     onGameUpdated={setGame}
+            <GameTabs activeTab={activeTab} onTabChange={setActiveTab} />
+         </div>
+
+         <div className={styles['tab-panel']}>
+            {activeTab === 'overview' && (
+               <GameOverview 
+                  game={game} 
+                  editAction={
+                     <EditGame
+                        key={game.id}
+                        game={game}
+                        onGameUpdated={setGame}
+                     />
+                  }
+               />
+            )}
+
+            {activeTab === 'dlc' && 
+               <>
+                  <h3>{game.name} DLCS</h3>
+                  <DlcTab 
+                     parentGameId={game.id} 
+                     dlcs={dlcs}
+                     onDlcsChanged={reloadDlcs}
                   />
-               }
-            </div>
-         </section>
+               </>
+            }
 
-         {activeTab === 'overview' && <GameOverview game={game} />}
-         {activeTab === 'dlc' && 
-         <>
-            <h3>{game.name} DLCS</h3>
-            <DlcTab 
-               parentGameId={game.id} 
-               dlcs={dlcs}
-               onDlcsChanged={reloadDlcs}
-            />
-         </>
-         }
+            
+            {activeTab === 'journal' && 
+               <>
+                  <h3>{game.name} Journal Entries</h3>
+                  <JournalTab 
+                     baseGame={game} 
+                     entries={journalEntries}
+                     dlcs={dlcs}
+                     onEntriesChanged={reloadEntries}
+                     onEntryUpdated={handleEntryUpdated}
+                     onEntryDeleted={handleEntryDeleted}
+                  />
+               </>
+            }
 
-         {activeTab === 'journal' && 
-         <>
-            <h3>{game.name} Journal Entries</h3>
-            <JournalTab 
-               baseGame={game} 
-               entries={journalEntries}
-               dlcs={dlcs}
-               onEntriesChanged={reloadEntries}
-               onEntryUpdated={handleEntryUpdated}
-               onEntryDeleted={handleEntryDeleted}
-            />
-         </>
-         }
-
-         {activeTab === 'gallery' && (
-            <GalleryTab entries={journalEntries}/>
-         )}
+            {activeTab === 'gallery' && (
+               <GalleryTab entries={journalEntries}/>
+            )}
+         </div>
       </main>
    );
 }

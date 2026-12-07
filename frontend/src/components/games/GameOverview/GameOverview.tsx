@@ -1,9 +1,10 @@
 import styles from './GameOverview.module.css';
 import { modeLabels, type Game } from '../../../types';
+import type { ReactNode } from 'react';
 import RatingStars from '../RatingStars/RatingStars';
 import PlayStatusBadge from '../PlayStatusBadge/PlayStatusBadge';
 
-export default function GameOverview({ game }: { game: Game }) {
+export default function GameOverview({ game, editAction }: { game: Game; editAction?: ReactNode }) {
 
    return(
       <div className={styles['details-container']}>
@@ -13,8 +14,11 @@ export default function GameOverview({ game }: { game: Game }) {
                </div>
                
                <div className={styles['game-info']}>
-                  <h2 id={styles.title}>{game?.name}</h2>
-
+                  <div className={styles['title-row']}>
+                     <h2 id={styles.title}>{game?.name}</h2>
+                     {editAction && <div className={styles['edit-action']}>{editAction}</div>}
+                  </div>
+                  
                   <p className={styles['info-row']}>
                      <span className={styles.label}>Genre:</span> 
 

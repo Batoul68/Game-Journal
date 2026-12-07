@@ -8,5 +8,4 @@ export default function Loading({ label = 'Loading' }: { label?: string }) {
          <span className={styles.dots} aria-hidden="true">...</span>
       </p>
    );
-
 }
