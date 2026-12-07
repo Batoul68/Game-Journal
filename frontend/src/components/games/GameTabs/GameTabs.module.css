@@ -11,14 +11,15 @@
    padding: 0.55rem clamp(0.4rem, 2vw, 1rem);
    border: 1px solid var(--tab-border);
    border-radius: 0.65rem 0.65rem 0 0;
-   background: #64718c;
-   color: #c6d0e2;
+   background: rgb(74, 100, 170);
+   color: white;
    font: 0.875rem "LT Superior SemiBold", Helvetica, sans-serif;
    cursor: pointer;
 }
 
 .tab[aria-pressed="false"]:hover {
-   background: #424c5d;
+   padding-top: 0.9rem;
+   background: rgba(19, 21, 24, 0.769);
    color: #fff;
 }
 

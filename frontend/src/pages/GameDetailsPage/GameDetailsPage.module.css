@@ -1,6 +1,6 @@
 .page-container {
-   --tab-panel-background: #252e42;
-   --tab-border: #52617d;
+   --tab-panel-background: rgba(19, 21, 24, 0.769);
+   --tab-border: rgb(255, 255, 255);
 
    box-sizing: border-box;
    width: calc(100% - 2rem);
@@ -8,6 +8,10 @@
    margin-inline: auto;
    padding-block: 20px;
    line-height: 1.4;
+
+   min-height: 100dvh;
+   display: flex;
+   flex-direction: column;
 }
 
 .page-toolbar {
@@ -28,6 +32,7 @@
    border: 1px solid var(--tab-border);
    border-radius: 0.75rem 0 0.75rem 0.75rem;
    background: var(--tab-panel-background);
+      flex: 1 0 auto;
 }
 
 @media (max-width: 36rem) {
