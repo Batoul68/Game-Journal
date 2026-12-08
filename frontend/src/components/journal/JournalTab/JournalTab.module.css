@@ -1,0 +1,37 @@
+.open-entry {
+   display: grid;
+   gap: 1rem;
+   width: 100%;
+   max-width: 44rem;
+   min-width: 0;
+   margin-inline: auto;
+}
+
+.entry-toolbar {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 0.5rem 0.75rem;
+}
+
+.edit-action {
+   margin-inline-start: auto;
+}
+
+.entry-panel {
+   min-width: 0;
+   padding: clamp(0.875rem, 3vw, 1.5rem);
+   border: 1px solid white;
+   border-radius: 0.75rem;
+   background: #192132;
+}
+
+.entry-title {
+   margin: 0 0 0.5rem;
+   color: #f7f9ff;
+   font-family: "LT Superior SemiBold", Helvetica, sans-serif;
+   font-size: clamp(1.25rem, 3vw, 1.625rem);
+   line-height: 1.2;
+   overflow-wrap: anywhere;
+}

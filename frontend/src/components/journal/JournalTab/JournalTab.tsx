@@ -35,23 +35,34 @@ export default function JournalTab({ baseGame, entries, dlcs, onEntriesChanged, 
 
    if (selectedEntry) {
       return (
-         <>
-            <button
-               type="button"
-               onClick={() => setSelectedEntryId(null)}
-            >
-               Back to journal
-            </button>
+         <div className={styles['open-entry']}>
+            <div className={styles['entry-toolbar']}>
+               <button
+                  className="action-button"
+                  type="button"
+                  onClick={() => setSelectedEntryId(null)}
+               >
+                  Back to journal
+               </button>
 
-            <EditJournalEntry 
-               baseGameId={baseGame.id}
-               entry={selectedEntry}
-               titleOptions={titleOptions}
-               onEntryUpdated={onEntryUpdated}
-            />
+               <div className={styles['edit-action']}>
+                  <EditJournalEntry 
+                     baseGameId={baseGame.id}
+                     entry={selectedEntry}
+                     titleOptions={titleOptions}
+                     onEntryUpdated={onEntryUpdated}
+                  />
+               </div>
+            </div>
+            
+            <div className={styles['entry-panel']}>
+               <h4 className={styles['entry-title']}>
+                  {selectedEntry.title?.trim() || 'Untitled'}
+               </h4>
 
-            <JournalOverview entry={selectedEntry} />
-         </>
+               <JournalOverview entry={selectedEntry} />
+            </div>
+         </div>
       );
    }
 
