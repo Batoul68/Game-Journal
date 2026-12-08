@@ -26,6 +26,16 @@
    margin-bottom: 0.5rem;
 }
 
+.title {
+   color: white;
+   font-family: "LT Superior Medium Italic", Arial;
+   font-size: 1.2rem;
+   margin-top: 0;
+   margin-bottom: 40px;
+   text-decoration: underline;
+   text-underline-offset: 0.25em;
+}
+
 .tab-panel {
    min-width: 0;
    padding: clamp(0.875rem, 3vw, 1.75rem);

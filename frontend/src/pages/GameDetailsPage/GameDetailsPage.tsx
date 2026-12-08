@@ -56,21 +56,24 @@ export default function GameDetailsPage() {
 
          <div className={styles['tab-panel']}>
             {activeTab === 'overview' && (
-               <GameOverview 
-                  game={game} 
-                  editAction={
-                     <EditGame
-                        key={game.id}
-                        game={game}
-                        onGameUpdated={setGame}
-                     />
-                  }
-               />
+               <>
+                  <h3 className={styles.title}>Overview</h3>
+                  <GameOverview 
+                     game={game} 
+                     editAction={
+                        <EditGame
+                           key={game.id}
+                           game={game}
+                           onGameUpdated={setGame}
+                        />
+                     }
+                  />
+               </>
             )}
 
             {activeTab === 'dlc' && 
                <>
-                  <h3>{game.name} DLCS</h3>
+                  <h3 className={styles.title}>DLCs : {game.name}</h3>
                   <DlcTab 
                      parentGameId={game.id} 
                      dlcs={dlcs}
@@ -82,7 +85,7 @@ export default function GameDetailsPage() {
             
             {activeTab === 'journal' && 
                <>
-                  <h3>{game.name} Journal Entries</h3>
+                  <h3 className={styles.title}>Journal Entries : {game.name}</h3>
                   <JournalTab 
                      baseGame={game} 
                      entries={journalEntries}
@@ -95,7 +98,10 @@ export default function GameDetailsPage() {
             }
 
             {activeTab === 'gallery' && (
-               <GalleryTab entries={journalEntries}/>
+               <>
+                  <h3 className={styles.title}>Gallery : {game.name}</h3>
+                  <GalleryTab entries={journalEntries}/>
+               </> 
             )}
          </div>
       </main>

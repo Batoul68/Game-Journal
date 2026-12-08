@@ -35,58 +35,69 @@ export default function JournalCollection({ baseGameId, titleOptions, entries, o
    });
 
    return(
-      <>
-         <div>
-            <label>
-               Game
-               <select
-                  value={titleFilter}
-                  onChange={(event) => setTitleFilter(event.currentTarget.value)}
-               >
-                  <option value="all">All titles</option>
+      <div className={styles.collection}>
+         <div className={styles.toolbar}>
+            <div className={styles.filters}>
+               <label>
+                  Game
+                  <select
+                     value={titleFilter}
+                     onChange={(event) => setTitleFilter(event.currentTarget.value)}
+                  >
+                     <option value="all">All titles</option>
 
-                  {titleOptions.map((game) => (
-                     <option key={game.id} value={String(game.id)}>
-                        {game.name}
-                     </option>
-                  ))}
-               </select>
-            </label>
+                     {titleOptions.map((game) => (
+                        <option key={game.id} value={String(game.id)}>
+                           {game.name}
+                        </option>
+                     ))}
+                  </select>
+               </label>
 
-            <label>
-               Sort
-               <select
-                  value={sortOrder}
-                  onChange={(event) => setSortOrder(event.currentTarget.value)}
+               <label>
+                  Sort
+                  <select
+                     value={sortOrder}
+                     onChange={(event) => setSortOrder(event.currentTarget.value)}
+                  >
+                     <option value="newest">Newest</option>
+                     <option value="oldest">Oldest</option>
+                  </select>
+               </label>
+            </div>
+
+            <div className={styles.actions}>
+               <AddJournalEntry 
+                  baseGameId={baseGameId}
+                  titleOptions={titleOptions}
+                  onEntryAdded={onEntriesChanged}
+               />
+
+               <button
+                  className='action-button'
+                  type="button"
+                  onClick={() => setIsDeleteMode(!isDeleteMode)}
                >
-                  <option value="newest">Newest</option>
-                  <option value="oldest">Oldest</option>
-               </select>
-            </label>
+                  {isDeleteMode ? "Done" : "Delete"}
+               </button>
+            </div>
          </div>
-         <AddJournalEntry 
-            baseGameId={baseGameId}
-            titleOptions={titleOptions}
-            onEntryAdded={onEntriesChanged}
-         />
 
-         <button
-            className='action-button'
-            type="button"
-            onClick={() => setIsDeleteMode(!isDeleteMode)}
-         >
-            {isDeleteMode ? "Done" : "Delete"}
-         </button>
 
-         <section aria-label="journal entries" >
-            {entries.length === 0 ? (
-               <p>No journal entries yet</p>
-            ) : visibleEntries.length === 0 ? (
-               <p>No journal entries for this title</p>
+         <section className={styles.log} aria-label="journal entries" >
+            {visibleEntries.length === 0 ? (
+               <p className='empty-message'>
+                  {entries.length === 0 
+                     ? 'No journal entries yet'
+                     : 'No journal entries for this title'
+                  }
+               </p>
             ) : (
-               <ul>
+               <ul className={styles.entries}>
                   {visibleEntries.map((entry) => (
-                     <li key={entry.id}>
+                     <li key={entry.id} className={styles.slot}>
+                        <JournalCard entry={entry} onSelect={onEntrySelect} />
+
                         {isDeleteMode && (
                            <DeleteJournalEntry 
                               baseGameId={baseGameId}
@@ -94,15 +105,12 @@ export default function JournalCollection({ baseGameId, titleOptions, entries, o
                               onDeleted={onEntryDeleted}
                            />
                         )}
-                     
-                        <JournalCard entry={entry} onSelect={onEntrySelect} />
-
                      </li>
                   ))}
                </ul>
             )}
          </section>
-      </>
+      </div>
       
    );
 }

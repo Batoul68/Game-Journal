@@ -117,10 +117,13 @@ export default function GameCollection({ games, onGamesChanged, parentGameId, on
          </div>
          
          <div className={styles['list-container']}>
-            {games.length === 0 ? (
-               <p className="empty-message">No games added yet</p>
-            ) : visibleGames.length === 0 ? (
-               <p className="empty-message">No games match your filters</p>
+            {visibleGames.length === 0 ? (
+               <p className="empty-message">
+                  {games.length === 0
+                     ? 'No games added yet'
+                     : 'No games match your filter'
+                  }
+               </p>
             ) : (
                <ul className={styles['game-list']}>
                {visibleGames.map((game) => (
