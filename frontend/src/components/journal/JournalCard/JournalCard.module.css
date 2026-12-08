@@ -7,24 +7,24 @@
    width: 100%;
    box-sizing: border-box;
    padding: 0.75rem 0.875rem;
-   border: 1px solid #49433b;
-   border-inline-start: 3px solid #75634a;
+   border: 1px solid #3d4b66;
+   border-inline-start: 3px solid #7898d8;
    border-radius: 0.375rem;
-   background: #242320;
-   color: #f2e5ca;
+   background: #141821;
+   color: #f7f9ff;
    font: inherit;
    text-align: left;
    cursor: pointer;
 }
 
 .card:is(:hover, :focus-visible) {
-   border-color: #8d7048;
-   border-inline-start-color: #e6b66f;
-   background: #342c22;
+   border-color: #6c86b5;
+   border-inline-start-color: #bdcfff;
+   background: #202c43;
 }
 
 .card:focus-visible {
-   outline: 2px solid #e6b66f;
+   outline: 2px solid #bdcfff;
    outline-offset: -2px;
 }
 
@@ -36,8 +36,24 @@
 }
 
 .date {
-   color: #c6b69b;
+   color: #adc4f4;
    font-family: "Courier Prime", "Courier New", monospace;
    font-size: 0.8125rem;
    white-space: nowrap;
+}
+
+.preview {
+   flex: 0 0 100%;
+   min-width: 0;
+   margin-top: 0.125rem;
+   color: #c4cee0;
+   font-size: 0.875rem;
+   font-family: "LT Superior Regular", Arial;
+   line-height: 1.4;
+   overflow-wrap: anywhere;
+
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   line-clamp: 2;
+   overflow: hidden;
 }

@@ -7,8 +7,8 @@ type JournalCardProps = {
 }
 
 export default function JournalCard({ entry, onSelect }: JournalCardProps) {
-   const preview = entry.body.length > 100
-      ? `${entry.body.slice(0, 100)}...`
+   const preview = entry.body.length > 70
+      ? `${entry.body.slice(0, 70)}...`
       : entry.body;
 
    return (
