@@ -36,6 +36,7 @@ export default function DlcTab({ parentGameId, dlcs, onDlcsChanged }: DlcTabProp
                <button
                   id={styles['back-button']}
                   onClick={() => setSelectedDlcId(null)}
+                  className='action-button'
                >
                   Back to DLC list
                </button>
