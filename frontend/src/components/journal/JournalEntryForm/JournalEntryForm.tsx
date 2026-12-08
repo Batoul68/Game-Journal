@@ -1,5 +1,6 @@
-import { useState } from "react";
-import type { Game, JournalEntry, JournalEntryValues } from "../../../types"
+import { useEffect, useState } from "react";
+import type { Game, JournalEntry, JournalEntryValues } from "../../../types";
+import styles from './JournalEntryForm.module.css';
 
 type JournalEntryFormProps = {
    baseGameId: number;
@@ -10,13 +11,21 @@ type JournalEntryFormProps = {
 
 export default function JournalEntryForm({ baseGameId, titleOptions, initialEntry, onSave }: JournalEntryFormProps) {
 
-   const [imageFile, setImageFile] = useState<File | null>(null);
+
+   const [screenshot, setScreenshot] =  useState<{file: File; url: string} | null>(null);
+
    const [targetGameId, setTargetGameId] = useState(initialEntry?.gameId ?? baseGameId);
    const [body, setBody] = useState(initialEntry?.body ?? '');
    const [title, setTitle] = useState(initialEntry?.title ?? '');
 
    const [isSaving, setIsSaving] = useState(false);
    const [message, setMessage] = useState('');
+
+   useEffect(() => {
+      if (!screenshot) return;
+
+      return () => URL.revokeObjectURL(screenshot.url);
+   }, [screenshot]);
 
    const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
       event.preventDefault();
@@ -37,7 +46,7 @@ export default function JournalEntryForm({ baseGameId, titleOptions, initialEntr
          await onSave({
             targetGameId,
             body: trimmedBody,
-            imageFile,
+            imageFile: screenshot?.file ?? null,
             title
          });
 
@@ -53,62 +62,77 @@ export default function JournalEntryForm({ baseGameId, titleOptions, initialEntr
    }
 
    return(
-      <form onSubmit={handleSubmit}>
-         <fieldset disabled={isSaving}>
-            <legend>Journal Entry</legend>
+      <form className={styles.form} onSubmit={handleSubmit}>
+         <fieldset className={styles.layout} disabled={isSaving}>
 
-            <label>
-               Image
-               <input 
-                  type="file"
-                  accept="image/*"
-                  onChange={(event) => {
-                     const selectedFile = event.currentTarget.files?.[0] ?? null;
-                     setImageFile(selectedFile);
-                  }}
-               />
-            </label>
+            <div className={styles.column}>
+               <label className={styles.field}>
+                  Screenshot (optional)
+                  <input 
+                     className={`${styles['file-input']} form-file-input`}
+                     type="file"
+                     accept="image/*"
+                     onChange={(event) => {
+                        const file = event.currentTarget.files?.[0];
 
-            <label>
-               Game
-               <select
-                  value={targetGameId}
-                  onChange={(event) => setTargetGameId(Number(event.currentTarget.value))}
-               >
-                  {titleOptions.map((game) => (
-                     <option key={game.id} value={game.id}>
-                        {game.name}
-                     </option>
-                  ))}
-               </select>
-            </label>
-            
-            <label>
-               Title
-               <input 
-                  id="entry-title"
-                  value={title}
-                  onChange={(event) => setTitle(event.target.value)}  
-                  placeholder='Enter game title'
-               />
-            </label>
+                        setScreenshot(
+                           file ? { file, url: URL.createObjectURL(file) } : null,
+                        );
+                     }}
+                  />
+               </label>
 
-            <label>
-               Entry
-               <textarea 
-                  value={body}
-                  onChange={(e) => setBody(e.currentTarget.value)}
-                  rows={8}
-                  required
-               />
-            </label>
+               <div className={styles.preview}>
+                  {screenshot ? (
+                     <img src={screenshot.url} alt="Selected screenshot preview" />
+                  ) : (
+                     <span>Screenshot preview</span>
+                  )}
+               </div>
+            </div>
 
-            {message && <p>{message}</p>}
+            <div className={styles.column}>
+               <label className={styles.field}>
+                  Game
+                  <select
+                     value={targetGameId}
+                     onChange={(event) => setTargetGameId(Number(event.currentTarget.value))}
+                  >
+                     {titleOptions.map((game) => (
+                        <option key={game.id} value={game.id}>
+                           {game.name}
+                        </option>
+                     ))}
+                  </select>
+               </label>
+               
+               <label className={styles.field}>
+                  Title
+                  <input 
+                     value={title}
+                     onChange={(event) => setTitle(event.target.value)}  
+                     placeholder='Enter game title'
+                  />
+               </label>
 
-            <button type="submit">
-               Save
-            </button>
+               <label className={styles.field}>
+                  Entry
+                  <textarea 
+                     value={body}
+                     onChange={(e) => setBody(e.currentTarget.value)}
+                     rows={8}
+                     required
+                  />
+               </label>
+            </div>
 
+            <div className={styles.actions}>
+               {message && <p className={styles.error} role="alert">{message}</p>}
+
+               <button className="form-button" type="submit">
+                  Save
+               </button>
+            </div>
          </fieldset>
       </form>
    );

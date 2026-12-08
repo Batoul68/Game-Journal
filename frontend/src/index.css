@@ -99,17 +99,24 @@ body {
    font-family: "LT Superior Italic";
 }
 
-.form-button {
+.form-button,
+.form-file-input::file-selector-button {
    background-color: #243d78;
    color: white;
-   padding: 6px 11px;
+   padding: 6px 10px;
    border-radius: 20px;
    box-shadow: 1px 1px 0 0 grey;
    font-family: monospace;
    font-size: 1rem;
 }
 
-.form-button:hover {
+.form-button:disabled {
+   opacity: 0.65;
+   cursor: default;
+}
+
+.form-button:hover,
+.form-file-input::file-selector-button:hover {
    background-color: #4570d4cd;;
    cursor: pointer;
 }
