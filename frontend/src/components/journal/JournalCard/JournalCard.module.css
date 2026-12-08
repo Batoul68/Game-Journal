@@ -1,30 +1,43 @@
 .card {
-   display: grid;
-   gap: 0.5rem;
+   display: flex;
+   align-items: baseline;
+   justify-content: space-between;
+   flex-wrap: wrap;
+   gap: 0.25rem 1rem;
    width: 100%;
    box-sizing: border-box;
-   padding: 1rem;
-   border: 1px solid #dbe7f5;
-   border-radius: 12px;
-   background: #fff;
-   color: #242933;
+   padding: 0.75rem 0.875rem;
+   border: 1px solid #49433b;
+   border-inline-start: 3px solid #75634a;
+   border-radius: 0.375rem;
+   background: #242320;
+   color: #f2e5ca;
    font: inherit;
    text-align: left;
    cursor: pointer;
 }
 
-.date {
-   color: #38539d;
-   font-size: 0.8rem;
+.card:is(:hover, :focus-visible) {
+   border-color: #8d7048;
+   border-inline-start-color: #e6b66f;
+   background: #342c22;
 }
 
-.preview {
-   line-height: 1.5;
+.card:focus-visible {
+   outline: 2px solid #e6b66f;
+   outline-offset: -2px;
+}
+
+.title {
+   flex: 1 1 10rem;
+   min-width: 0;
+   font-family: "LT Superior SemiBold", Helvetica, sans-serif;
    overflow-wrap: anywhere;
 }
 
-.card:hover,
-.card:focus-visible {
-   border-color: #38539d;
-   background: #f4f7ff;
+.date {
+   color: #c6b69b;
+   font-family: "Courier Prime", "Courier New", monospace;
+   font-size: 0.8125rem;
+   white-space: nowrap;
 }

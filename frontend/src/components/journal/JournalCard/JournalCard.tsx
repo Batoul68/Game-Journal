@@ -17,12 +17,16 @@ export default function JournalCard({ entry, onSelect }: JournalCardProps) {
          type="button"
          onClick={() => onSelect(entry)}
       >
+         <span className={styles.title}>{entry.title?.trim() || "Untitled"}</span>
+         
          <time className={styles.date} dateTime={entry.createdAt} >
-            {new Date(entry.createdAt).toLocaleString()}
+            {new Date(entry.createdAt).toLocaleString(undefined, {
+               month: 'short',
+               day: 'numeric',
+               year: 'numeric'
+            })}
          </time>
          
-         <span className={styles.title}>{entry.title?.trim() || "Untitled"}</span>
-
          <span className={styles.preview}>{preview}</span>
 
       </button>

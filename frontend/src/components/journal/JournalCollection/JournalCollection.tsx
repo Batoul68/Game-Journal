@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Game, JournalEntry } from "../../../types";
 import AddJournalEntry from "../AddJournalEntry";
+import selectStyles from '../../games/GameSort/GameSort.module.css';
 import styles from './JournalCollection.module.css';
 import DeleteJournalEntry from "../DeleteJournalEntry";
 import JournalCard from "../JournalCard/JournalCard";
@@ -38,9 +39,10 @@ export default function JournalCollection({ baseGameId, titleOptions, entries, o
       <div className={styles.collection}>
          <div className={styles.toolbar}>
             <div className={styles.filters}>
-               <label>
-                  Game
+               <label className={`${selectStyles.sort} ${styles['title-filter']}`}>
                   <select
+                     className={selectStyles.select}
+                     aria-label="Filter journal entries by game title"
                      value={titleFilter}
                      onChange={(event) => setTitleFilter(event.currentTarget.value)}
                   >
@@ -52,17 +54,21 @@ export default function JournalCollection({ baseGameId, titleOptions, entries, o
                         </option>
                      ))}
                   </select>
+                  <span className={selectStyles.chevron} aria-hidden="true" />
                </label>
 
-               <label>
-                  Sort
+               <label className={selectStyles.sort}>
+                  <span className={selectStyles.prefix} aria-hidden="true">Sort:</span>
                   <select
+                     className={selectStyles.select}
+                     aria-label="Sort journal entries"
                      value={sortOrder}
                      onChange={(event) => setSortOrder(event.currentTarget.value)}
                   >
                      <option value="newest">Newest</option>
                      <option value="oldest">Oldest</option>
                   </select>
+                  <span className={selectStyles.chevron} aria-hidden="true" />
                </label>
             </div>
 
@@ -82,7 +88,6 @@ export default function JournalCollection({ baseGameId, titleOptions, entries, o
                </button>
             </div>
          </div>
-
 
          <section className={styles.log} aria-label="journal entries" >
             {visibleEntries.length === 0 ? (
