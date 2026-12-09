@@ -1,0 +1,7 @@
+.git
+**/node_modules
+frontend/dist
+backend/target
+**/.env*
+**/twitch.properties
+**/supabase.properties

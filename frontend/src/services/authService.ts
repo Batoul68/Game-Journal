@@ -1,7 +1,7 @@
 import type { CsrfToken, SessionUser } from '../types/index.ts';
 import { getCsrfToken } from './csrfService.ts';
 
-const authEndpoint = 'http://localhost:8080/api/auth';
+const authEndpoint = '/api/auth';
 
 // GET: Check for authenticated backend session
 export async function checkSession(): Promise<SessionUser | null> {

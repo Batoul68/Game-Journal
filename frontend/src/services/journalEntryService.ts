@@ -2,7 +2,7 @@ import type { JournalEntry, JournalEntryValues } from "../types";
 import { readJson } from "./apiUtils";
 import { getCsrfToken } from "./csrfService";
 
-const API = 'http://localhost:8080/api/games';
+const API = '/api/games';
 
 // GET: Journal entries from base game id
 export async function getJournalEntries(baseGameId: number): Promise<JournalEntry[]>{

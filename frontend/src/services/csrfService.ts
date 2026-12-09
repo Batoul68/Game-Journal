@@ -4,7 +4,7 @@ import { readJson } from './apiUtils.ts';
 // GET: Fetch the CSRF token to send with mutating requests
 export async function getCsrfToken(): Promise<CsrfToken> {
    
-   const response = await fetch("http://localhost:8080/api/auth/csrf",
+   const response = await fetch("/api/auth/csrf",
       {
          credentials: 'include'
       }

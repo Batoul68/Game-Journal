@@ -2,7 +2,7 @@ import type { Game, GameFormValues } from '../types/index.ts';
 import { getCsrfToken } from './csrfService.ts';
 import { readJson } from './apiUtils.ts';
 
-const API = 'http://localhost:8080/api/games';
+const API = '/api/games';
 
 
 // GET: Loading saved list of games 

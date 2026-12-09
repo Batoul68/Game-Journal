@@ -1,5 +1,5 @@
 
-const API = 'http://localhost:8080/api/genres';
+const API = '/api/genres';
 
 // GET: all genre options
 export async function getGenreOptions(): Promise<string[]> {

@@ -1,6 +1,6 @@
 import type { GameMetadataResponse } from "../types/index.ts";
 
-const API = 'http://localhost:8080/api/game-metadata/search';
+const API = '/api/game-metadata/search';
 
 // GET: IGDB search the title and get the matching games
 export async function searchGameMetadata(title: string): Promise<GameMetadataResponse[]> {
