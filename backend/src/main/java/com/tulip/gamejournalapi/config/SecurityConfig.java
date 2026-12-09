@@ -36,6 +36,7 @@ public class SecurityConfig {
               .authorizeHttpRequests(auth -> auth
                       .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                       .requestMatchers("/api/auth/login", "/api/auth/csrf", "/api/auth/register").permitAll()
+                      .requestMatchers("/", "/index.html", "/assets/**", "/games", "/games/{gameId}").permitAll()
                       .anyRequest().authenticated()
               )
               .formLogin(login -> login
