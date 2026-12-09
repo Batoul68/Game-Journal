@@ -28,7 +28,6 @@ export default function EditGame({ game, onGameUpdated }: EditGameProps) {
             <GameForm 
                initialGame={game}
                onSave={handleUpdateGame}
-               onCancel={closeModal}
             />
          </Modal>
       ) : (
