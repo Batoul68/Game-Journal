@@ -1,4 +1,4 @@
-# Game Journal
+# Game Journal [+..••]
 
 Game Journal is a place to keep track of what you’re playing and write about it as you go. You can build a game library, rate and review games, create journal entries and upload screenshots of your favorite moments. I built it with React and TypeScript on the frontend and Java, Spring Boot, and PostgreSQL on the backend.
 
