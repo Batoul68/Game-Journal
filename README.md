@@ -24,11 +24,11 @@ Once you’re in, open a game from the collection to see the overview, journal e
 
 ### Frontend
 
-The [frontend](frontend) is built with React and TypeScript and runs locally with Vite. I used React Router to give the collection and each game their own URLs, which makes it easy to open a game’s detail page directly. The dashboard uses Recharts to display ratings and genres from the collection.
+The [frontend](frontend) is built with React and TypeScript and runs locally with Vite. I used React Router to give the collection and each game their own URLs, which makes it easy to open a game’s detail page directly. For the dashboard, I built the rating and genre charts with React and CSS Modules, sizing the bars based on the counts in the user’s collection.
 
 ### Backend and authentication
 
-The [Spring Boot backend](backend) exposes REST endpoints for games, DLC, journal entries, and IGDB search. I used Spring Security for session-based login and CSRF protection. When the frontend sends a request to create, edit, or delete something, it includes a CSRF token with the session.
+The [Spring Boot backend](backend) exposes REST endpoints for games, DLC, journal entries, and IGDB search. I used Spring Security for session-based login and CSRF protection. When the frontend sends a mutating request such as create, edit, or delete, it includes a CSRF token with the session.
 
 ### Games and DLC
 
@@ -36,7 +36,7 @@ PostgreSQL stores accounts, games, genres, and journal entries. I used the same 
 
 ### IGDB autofill
 
-When you search for a game in the add-game form, the frontend sends the search to Spring Boot. The backend gets a Twitch app token using the OAuth 2.0 client credentials flow and uses it to query IGDB. It reuses the token until it expires, and the Twitch credentials stay on the server.
+When you press 'Autofill' for a game in the add-game form, the frontend sends the title to Spring Boot. The backend gets a Twitch app token using the OAuth 2.0 client credentials flow and uses it to query IGDB. It reuses the token until it expires, and the Twitch credentials stay on the server.
 
 ### Journal images
 
