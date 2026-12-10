@@ -1,20 +1,21 @@
 # Game Journal
 
-Game Journal is a place to keep track of what you’re playing and write about it as you go. You can build a game library, rate and review games, and save screenshots alongside your journal entries. I built it with React and TypeScript on the frontend and Java, Spring Boot, and PostgreSQL on the backend.
+Game Journal is a place to keep track of what you’re playing and write about it as you go. You can build a game library, rate and review games, create journal entries and upload screenshots of your favorite moments. I built it with React and TypeScript on the frontend and Java, Spring Boot, and PostgreSQL on the backend.
 
 ## Try it out
 
-[Open Game Journal](https://game-journal-production-ea1b0f0b.up.railway.app/) and sign in with the demo account.
+[Open Game Journal](https://game-journal-production-ea1b0f0b.up.railway.app/) and create an account or sign in with the demo account.
 
 - **Username:** `demo`
 - **Password:** `demo`
 
-Once you’re in, open a game from the collection to see its journal entries, DLC, and screenshot gallery.
+Once you’re in, open a game from the collection to see the overview, journal entries, DLC, and screenshot gallery.
 
 ## What you can do
 
-- Add a game manually or search IGDB to fill in details like its cover, release year, and genres.
-- Search, sort, and filter your collection by play status. You can also track play modes, ratings, and reviews.
+- Add a game manually or search IGDB to fill in details like its cover, release year, genres, and description.
+- Search for specific titles and sort by rating, title, and recently added. You can also filter your collection by play status.
+- For each game, you can keep track of your hours played, rating, play status, and review.
 - Open a game to see its overview, DLC, journal entries, and screenshot gallery.
 - Write journal entries with or without a screenshot. Screenshots from your entries appear in the game’s gallery.
 - See how many games you’ve added, your average rating, how your ratings are spread out, and which genres show up most often.
