@@ -17,7 +17,7 @@ import java.util.Iterator;
 @Service
 public class JournalImageService {
 
-   private static final long MAX_FILE_BYTES = 5L * 1024 * 1024;
+   private static final long MAX_FILE_BYTES = 15L * 1024 * 1024;
    private static final long MAX_IMAGE_PIXELS = 20_000_000L;
 
    private final SupabaseStorageClient storageClient;
@@ -99,7 +99,7 @@ public class JournalImageService {
 
       if (image.getSize() > MAX_FILE_BYTES) {
          throw new ResponseStatusException(
-                 HttpStatus.CONTENT_TOO_LARGE, "Image must be 5 MiB or smaller"
+                 HttpStatus.CONTENT_TOO_LARGE, "Image must be 15 MB or smaller"
          );
       }
 
