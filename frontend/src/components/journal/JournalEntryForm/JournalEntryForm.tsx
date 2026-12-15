@@ -9,6 +9,8 @@ type JournalEntryFormProps = {
    onSave: (values: JournalEntryValues) => Promise<void>;
 }
 
+const MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB
+
 export default function JournalEntryForm({ baseGameId, titleOptions, initialEntry, onSave }: JournalEntryFormProps) {
 
 
@@ -75,6 +77,15 @@ export default function JournalEntryForm({ baseGameId, titleOptions, initialEntr
                      onChange={(event) => {
                         const file = event.currentTarget.files?.[0];
 
+                        setMessage('');
+
+                        if (file && file.size > MAX_FILE_SIZE) {
+                           setMessage('Screenshot must be 15 MB or smaller.');
+                           setScreenshot(null);
+                           event.currentTarget.value = '';
+                           return;
+                        }
+
                         setScreenshot(
                            file ? { file, url: URL.createObjectURL(file) } : null,
                         );
@@ -111,7 +122,7 @@ export default function JournalEntryForm({ baseGameId, titleOptions, initialEntr
                   <input 
                      value={title}
                      onChange={(event) => setTitle(event.target.value)}  
-                     placeholder='Enter game title'
+                     placeholder='Enter entry title'
                   />
                </label>
 
