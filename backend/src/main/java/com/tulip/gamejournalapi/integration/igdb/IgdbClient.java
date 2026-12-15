@@ -131,7 +131,7 @@ public class IgdbClient {
       String query = """
               search "%s";
               fields id, name, cover.image_id, first_release_date, genres.name, summary, storyline;
-              limit 8;
+              limit 100;
               """.formatted(cleanTitle);
 
       List<IgdbGame> matches = restClient.post()
