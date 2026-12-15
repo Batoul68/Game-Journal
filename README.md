@@ -98,3 +98,4 @@ Open [http://localhost:5173](http://localhost:5173).
 
 - Implement client-side image compression to reduce upload times and storage usage.
 - Introduce direct uploads to Supabase using signed URLs to reduce backend overhead.
+- Have the entry an image is associated with show in the gallery
