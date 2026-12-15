@@ -78,3 +78,20 @@
    cursor: pointer;
 }
 
+.dlc-collection {
+   --card-margin: 0px;
+   width: 100%;
+   padding: 0;
+}
+
+.dlc-collection .list-container {
+   padding: 20px;
+}
+
+.dlc-collection .game-list {
+   grid-template-columns: repeat(auto-fill, min(100%, 180px));
+   justify-content: space-between;
+   gap: 20px;
+   max-width: 900px;
+   margin-inline: auto;
+}

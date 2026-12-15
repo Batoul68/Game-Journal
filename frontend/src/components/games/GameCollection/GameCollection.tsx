@@ -76,7 +76,9 @@ export default function GameCollection({ games, onGamesChanged, parentGameId, on
    }
 
    return (
-      <section className={styles.collection}>
+      <section    
+         className={`${styles.collection} ${parentGameId !== undefined ? styles['dlc-collection'] : '' }`}
+      >
 
          <div className={styles.filters} role="group" aria-label="Filter by play status">
             {statusFilters.map(({ value, label }) => {
