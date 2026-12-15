@@ -69,7 +69,7 @@ export default function JournalEntryForm({ baseGameId, titleOptions, initialEntr
 
             <div className={styles.column}>
                <label className={styles.field}>
-                  Screenshot (optional)
+                  Screenshot (optional) (must be 15MB or less)
                   <input 
                      className={`${styles['file-input']} form-file-input`}
                      type="file"
