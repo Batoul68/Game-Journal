@@ -92,9 +92,9 @@ npm ci
 npm run dev
 ```
 
+Open [http://localhost:5173](http://localhost:5173).
+
 ## Future Improvements
 
 - Implement client-side image compression to reduce upload times and storage usage.
 - Introduce direct uploads to Supabase using signed URLs to reduce backend overhead.
-
-Open [http://localhost:5173](http://localhost:5173).
