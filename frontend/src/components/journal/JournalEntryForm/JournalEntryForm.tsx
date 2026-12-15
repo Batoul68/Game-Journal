@@ -141,7 +141,7 @@ export default function JournalEntryForm({ baseGameId, titleOptions, initialEntr
                {message && <p className={styles.error} role="alert">{message}</p>}
 
                <button className="form-button" type="submit">
-                  Save
+                  {isSaving ? 'Saving...' : 'Save'}
                </button>
             </div>
          </fieldset>
